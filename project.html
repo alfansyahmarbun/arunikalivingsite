@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Detail Proyek — PT Arunika Living</title>
+<meta name="description" content="Detail proyek PT Arunika Living.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* GALERI FOTO PROYEK */
+
+.gal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gal .im {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background: #24211e;
+}
+
+.gal .im:first-child {
+    grid-column: 1 / -1;
+    height: 600px;
+}
+
+#p-gal .im {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background: #24211e;
+}
+
+#p-gal .im:first-child {
+    grid-column: 1 / -1;
+    height: 600px;
+}
+
+#p-gal .im img {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center;
+    transition: transform .6s ease;
+}
+
+.gal .im:hover img {
+    transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+    .gal {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .gal .im,
+    .gal .im:first-child {
+        grid-column: auto;
+        height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="nav">
+    <div class="wrap nav-in">
+        <a href="index.html" class="logo">Arunika</a>
+
+        <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="menu" id="menu">
+            <a href="portfolio.html">Projects</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html" class="cta-n">Konsultasi</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <section class="ph1">
+        <div class="wrap">
+            <p class="label" id="p-cat"></p>
+            <h1 id="p-name"></h1>
+        </div>
+    </section>
+
+    <section style="padding-top:0">
+        <div class="wrap">
+
+            <!-- GALERI FOTO -->
+            <div class="gal" id="p-gal"></div>
+
+            <!-- INFORMASI PROYEK -->
+            <div class="meta" id="p-meta"></div>
+
+            <!-- DESKRIPSI -->
+            <div class="prose">
+                <p id="p-desc"></p>
+            </div>
+
+            <!-- NAVIGASI PROYEK -->
+            <div style="margin-top:72px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+
+                <a class="link" id="p-next" href="portfolio.html">
+                    Proyek berikutnya
+                </a>
+
+                <a class="btn" href="contact.html">
+                    Punya proyek serupa? Konsultasi
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="foot">
+
+            <div>
+                <span class="logo">Arunika</span>
+                <br>
+                Interior Design &amp; Build
+            </div>
+
+            <div>
+                Jl. Contoh No. 12, Surabaya
+                <br>
+                hello@arunikaliving.id · +62 812-3456-7890
+            </div>
+
+            <div>
+                Senin–Sabtu, 09.00–17.00
+                <br>
+                © 2026 PT Arunika Living
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<a class="wa"
+   href="https://wa.me/6281234567890"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat WhatsApp">
+
+    <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.2 1.1 4.2 2.9 5.7L4 22l4.8-2.3c1 .3 2 .4 3.2.4 5.500 0 10-4.200 10-9.400S17.500 2 12 2z"/>
+    </svg>
+
+</a>
+
+<!-- DATA PROYEK -->
+<script src="js/projects.js"></script>
+
+<script>
+(function () {
+
+    var L = window.PROJECTS || [];
+
+    var id = new URLSearchParams(location.search).get("p");
+
+    var i = L.findIndex(function (x) {
+        return x.id === id;
+    });
+
+    if (i < 0) i = 0;
+
+    var p = L[i];
+
+    if (!p) return;
+
+    var n = L[(i + 1) % L.length];
+
+    // JUDUL DAN INFORMASI
+    document.title = p.name + " — PT Arunika Living";
+
+    document.getElementById("p-cat").textContent =
+        p.cat + " · " + p.loc;
+
+    document.getElementById("p-name").textContent = p.name;
+
+    document.getElementById("p-desc").textContent = p.desc;
+
+    // MENAMPILKAN 3 FOTO PROYEK
+    var gallery = document.getElementById("p-gal");
+
+    var images = p.images || [];
+
+    gallery.innerHTML = "";
+
+    images.slice(0, 3).forEach(function (src, index) {
+
+        var wrapper = document.createElement("div");
+        wrapper.className = "im";
+
+        var img = document.createElement("img");
+
+        img.src = src;
+        img.alt = p.name + " - Foto " + (index + 1);
+        img.loading = index === 0 ? "eager" : "lazy";
+
+        img.onerror = function () {
+            wrapper.innerHTML = "<b>Foto " + (index + 1) + " belum tersedia</b>";
+        };
+
+        wrapper.appendChild(img);
+        gallery.appendChild(wrapper);
+
+    });
+
+    // INFORMASI DETAIL PROYEK
+    document.getElementById("p-meta").innerHTML = [
+        ["Lokasi", p.loc],
+        ["Tahun", p.year],
+        ["Luas", p.area],
+        ["Layanan", p.svc]
+    ].map(function (m) {
+
+        return "<div><small>" + m[0] + "</small>" + m[1] + "</div>";
+
+    }).join("");
+
+    // PROYEK BERIKUTNYA
+    var a = document.getElementById("p-next");
+
+    if (n) {
+        a.href = "project.html?p=" + n.id;
+        a.textContent = "Berikutnya: " + n.name;
+    }
+
+})();
+</script>
+
+<script src="js/main.js" defer></script>
+
+</body>
+</html>
